@@ -12,7 +12,15 @@
 
 #define LED GP5
 #define BUZZER GP2
-
+// Tick = 256 counts * 4 (prescaler 1:4) * 1 us = 1.024 ms (4 MHz internal clock)
+// Total time = finalquantity * 144 ticks * 1.024 ms -> 407 gives ~60.015 s per minute
+// Total time = finalquantity * 144 ticks * 1.024 ms -> 407 gives ~60.015 s per minute
+// Timer0 chapter: https://ww1.microchip.com/downloads/en/DeviceDoc/41190G.pdf
+#define QTY_PER_MIN 461   // = 407 * 60 / 53 (this is trimmed chip by chip)
+// Idle time allowed between clicks before the count is accepted.
+// Window = (CLICK_IDLE_STEPS + 1) steps of 300 ticks each. On this chip a step is ~270 ms
+// (tick ~0.9 ms, see QTY_PER_MIN), so 10 -> ~3.0 s. It would be 0.3 s per step on a true 4 MHz clock.
+#define CLICK_IDLE_STEPS 9 // this is how long it waits after the last button press
 #pragma config FOSC = INTRCIO
 #pragma config WDTE = ON
 #pragma config PWRTE = OFF
@@ -88,7 +96,7 @@ void __interrupt() ISR() {
         if (finalbuzzer == 1) {
             finalbuzzercounter++;
             canstartblinking = 0;
-            if (finalbuzzercounter <= 3000) {
+            if (finalbuzzercounter <= 1000) {
                 buzzeron = 1;
             } else {
                 buzzeron = 0;
@@ -115,15 +123,10 @@ void __interrupt() ISR() {
             // ensure outputs are off before starting timer
             start    = 0;
             buzzeron = 0;
-            // total_ms = finalquantity * 144
-            // 15min = 900,000ms -> 900,000/144 = 6,250
-            // 30min = 1,800,000ms -> 1,800,000/144 = 12,500
-            // 45min = 2,700,000ms -> 2,700,000/144 = 18,750
-            // 60min = 3,600,000ms -> 3,600,000/144 = 25,000
-            if      (timecontrol == 4) finalquantity = 25000;
-            else if (timecontrol == 3) finalquantity = 18750;
-            else if (timecontrol == 2) finalquantity = 12500;
-            else if (timecontrol == 1) finalquantity = 6250;
+            if      (timecontrol == 4) finalquantity = 60 * QTY_PER_MIN; // 60 min = 27,660
+            else if (timecontrol == 3) finalquantity = 45 * QTY_PER_MIN; // 45 min = 20,745
+            else if (timecontrol == 2) finalquantity = 30 * QTY_PER_MIN; // 30 min = 13,830
+            else if (timecontrol == 1) finalquantity = 15 * QTY_PER_MIN; // 15 min = 6,915
             else                       finalquantity = 0;
             if (starttimer == 0 && finalbuzzer == 0) {
                 starttimer       = 1;
@@ -144,7 +147,7 @@ void __interrupt() ISR() {
         }
 
         T0IF = 0;
-        TMR0 = 6;
+        //TMR0 = 6;
     }
 }
 
@@ -204,7 +207,7 @@ void main(void) {
                     // only set window on first click, never reset it mid-sequence
                     if (buttonclicks == 1) {
                         enterbuttontimercounter = 1;
-                        buttontimercounter      = 0;
+                        buttonstimer      = 0;
                     }
                     if (buttonclicks > 4) buttonclicks = 4;
                 }
@@ -219,12 +222,15 @@ void main(void) {
             if (enterbuttontimercounter == 1) {
                 buttontimercounter++;
 
-                if (buttontimercounter > 20) {
+                // --- multi-click window: ends CLICK_IDLE_STEPS+1 steps after the LAST click,
+                // or at the next step check once the 4th click is in (4 is the maximum) ---
+                if (buttontimercounter > CLICK_IDLE_STEPS || buttonclicks >= 4) {
                     enterbuttontimercounter = 0;
                     buttontimercounter      = 0;
                     processbuttonclicks     = 2 * buttonclicks;
                     timecontrol             = buttonclicks;
                     buttonclicks            = 0;
+                    ledtimer                = 200; // new line, explained below
                     canstartblinking        = 1;
                 }
             }

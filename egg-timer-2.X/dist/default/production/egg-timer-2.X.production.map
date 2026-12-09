@@ -1,16 +1,15 @@
-Microchip MPLAB XC8 Compiler V2.50
+Microchip MPLAB XC8 Compiler V3.10
 
 Linker command line:
 
--W-3 \
-  --edf=C:\Program Files\Microchip\xc8\v2.50\pic\dat\20240725155939_en.msgs \
-  -cn -h+dist/default/production\egg-timer-2.X.production.sym \
+-W-3 --edf=D:\Installations\pic\dat\20250813170317_en.msgs -cn \
+  -h+dist/default/production\egg-timer-2.X.production.sym \
   --cmf=dist/default/production\egg-timer-2.X.production.cmf -z -Q12F675 \
-  -oC:\Users\Clovisf\AppData\Local\Temp\xcAs8ek.\driver_tmp_3.o \
+  -oC:\Users\Clovisf\AppData\Local\Temp\xcAsb0.0\driver_tmp_3.o \
   --defsym=__MPLAB_BUILD=1 --fixupoverflow=error \
   -Mdist/default/production/egg-timer-2.X.production.map \
-  --md=C:\Users\Clovisf\AppData\Local\Temp\xcAs8ek.\driver_tmp_0.dat -E1 \
-  -ver=XC8 Compiler --acfsm=1493 -ACODE=00h-03FEh -ASTRCODE=00h-03FEh \
+  --md=C:\Users\Clovisf\AppData\Local\Temp\xcAsb0.0\driver_tmp_0.dat -E1 \
+  -ver=XC8 Compiler -ACODE=00h-03FEh -ASTRCODE=00h-03FEh \
   -ASTRING=00h-0FFhx3,0300h-03FEh -ACONST=00h-0FFhx3,0300h-03FEh \
   -AENTRY=00h-0FFhx3,0300h-03FEh -ABANK0=020h-05Dh -ARAM=020h-05Dh \
   -AABS1=020h-05Fh -ACOMMON=05Eh-05Fh -ASFR0=00h-01Fh -ASFR1=080h-0DDh \
@@ -19,7 +18,7 @@ Linker command line:
   -DSTRCODE=2 -DSTRING=2 -DCONST=2 -DENTRY=2 \
   -preset_vec=00h,intentry=04h,sivt,init,end_init -ppowerup=CODE \
   -pcinit=CODE -pfunctab=ENTRY -posccal=03FFh -k \
-  C:\Users\Clovisf\AppData\Local\Temp\xcAs8ek.\driver_tmp_12.o \
+  C:\Users\Clovisf\AppData\Local\Temp\xcAsb0.0\driver_tmp_12.o \
   dist/default/production\egg-timer-2.X.production.o 
 
 Object code version is 3.11
@@ -29,7 +28,7 @@ Machine type is 12F675
 
 
                 Name                               Link     Load   Length Selector   Space Scale
-C:\Users\Clovisf\AppData\Local\Temp\xcAs8ek.\driver_tmp_12.o
+C:\Users\Clovisf\AppData\Local\Temp\xcAsb0.0\driver_tmp_12.o
                 end_init                              D        D        1        8       0
                 reset_vec                             0        0        1        0       0
                 config                             2007     2007        1        0       4
@@ -37,14 +36,14 @@ dist/default/production\egg-timer-2.X.production.o
                 cinit                                 E        E        B        8       0
                 intentry                              4        4        9        8       0
                 config                             2007     2007        1        0       4
-                text2                               18B      18B      137        8       0
-                text1                               2C2      2C2        D        8       0
-                maintext                             19       19      172        8       0
+                text2                               19D      19D      134        8       0
+                text1                               2D1      2D1        D        8       0
+                maintext                             19       19      184        8       0
                 cstackBANK0                          50       50        B       20       1
-                clrtext                             2CF      2CF        8        8       0
+                clrtext                             2DE      2DE        8        8       0
                 dataBANK0                            5B       5B        2       20       1
                 bssBANK0                             20       20       30       20       1
-                idataBANK0                          2D7      2D7        2        8       0
+                idataBANK0                          2E6      2E6        2        8       0
 
 TOTAL           Name                               Link     Load   Length     Space
         CLASS   CODE           
@@ -52,11 +51,11 @@ TOTAL           Name                               Link     Load   Length     Sp
                 cinit                                 E        E        B         0
                 intentry                              4        4        9         0
                 reset_vec                             0        0        1         0
-                text2                               18B      18B      137         0
-                text1                               2C2      2C2        D         0
-                maintext                             19       19      172         0
-                clrtext                             2CF      2CF        8         0
-                idataBANK0                          2D7      2D7        2         0
+                text2                               19D      19D      134         0
+                text1                               2D1      2D1        D         0
+                maintext                             19       19      184         0
+                clrtext                             2DE      2DE        8         0
+                idataBANK0                          2E6      2E6        2         0
 
         CLASS   STRCODE        
 
@@ -100,7 +99,7 @@ TOTAL           Name                               Link     Load   Length     Sp
 SEGMENTS        Name                           Load    Length   Top    Selector   Space  Class     Delta
 
                 reset_vec                      000000  000001  000001         0       0  CODE        2
-                intentry                       000004  0002D5  0002D9         8       0  CODE        2
+                intentry                       000004  0002E4  0002E8         8       0  CODE        2
                 bssBANK0                       000020  00003D  00005D        20       1  BANK0       1
 
 
@@ -109,20 +108,20 @@ UNUSED ADDRESS RANGES
         Name                Unused          Largest block    Delta
         BANK0            005D-005D              1           1
         CODE             0001-0003              3           2
-                         02D9-03FE            126
+                         02E8-03FE            117
         CONST            0001-0003              3           2
-                         02D9-03FE             27
+                         02E8-03FE             18
         EEDATA           2100-217F             80           2
         ENTRY            0001-0003              3           2
-                         02D9-03FE             27
+                         02E8-03FE             18
         IDLOC            2000-2003              4           2
         RAM              005D-005D              1           1
         SFR0             0000-001F             20           1
         SFR1             0080-00DD             5E           1
         STRCODE          0001-0003              3           2
-                         02D9-03FE            126
+                         02E8-03FE            117
         STRING           0001-0003              3           2
-                         02D9-03FE             27
+                         02E8-03FE             18
 
                                   Symbol Table
 
@@ -136,10 +135,10 @@ _CMCON                   (abs)        0019
 _GP2                     (abs)        002A
 _GP5                     (abs)        002D
 _INTCON                  (abs)        000B
-_ISR                     text2        018B
+_ISR                     text2        019D
 _OPTION_REG              (abs)        0081
 _OSCCAL                  (abs)        0090
-_Read_Adc                text1        02C2
+_Read_Adc                text1        02D1
 _T0IF                    (abs)        005A
 _TMR0                    (abs)        0001
 _TRISIO                  (abs)        0085
@@ -216,7 +215,7 @@ __Lspace_4               (abs)        0000
 __Lstack                 stack        07FE
 __Lstrings               strings      07FE
 __Ltext                  text         07FE
-__S0                     (abs)        02D9
+__S0                     (abs)        02E8
 __S1                     (abs)        005D
 __S3                     (abs)        0000
 ___heap_hi               (abs)        0000
@@ -231,20 +230,20 @@ ___stack_hi              stack        07FE
 ___stack_lo              stack        07FE
 ___stackhi               (abs)        0000
 ___stacklo               (abs)        0000
-__end_of_ISR             text2        02C2
-__end_of_Read_Adc        text1        02CF
+__end_of_ISR             text2        02D1
+__end_of_Read_Adc        text1        02DE
 __end_of__initialization cinit        0017
-__end_of_main            maintext     018B
+__end_of_main            maintext     019D
 __initialization         cinit        000E
 __pbssBANK0              bssBANK0     0020
 __pcstackBANK0           cstackBANK0  0050
 __pcstackCOMMON          cstackCOMMON 0000
 __pdataBANK0             dataBANK0    005B
-__pidataBANK0            idataBANK0   02D7
+__pidataBANK0            idataBANK0   02E6
 __pintentry              intentry     0004
 __pmaintext              maintext     0019
-__ptext1                 text1        02C2
-__ptext2                 text2        018B
+__ptext1                 text1        02D1
+__ptext2                 text2        019D
 _adc_value               bssBANK0     003C
 _adtimer                 bssBANK0     003E
 _buttonclicks            bssBANK0     004E
@@ -272,7 +271,9 @@ _starttimer              bssBANK0     004A
 _thirdadc                bssBANK0     002C
 _timecontrol             bssBANK0     0049
 btemp                    (abs)        005E
-clear_ram0               clrtext      02CF
+btemp0                   (abs)        005E
+btemp1                   (abs)        005F
+clear_ram0               clrtext      02DE
 end_of_initialization    cinit        0017
 interrupt_function       intentry     0004
 intlevel0                functab      0000
@@ -281,12 +282,15 @@ intlevel2                functab      0000
 intlevel3                functab      0000
 intlevel4                functab      0000
 intlevel5                functab      0000
+ltemp0a                  (abs)        0060
 main@current_adc_state   cstackBANK0  0059
 reset_vec                reset_vec    0000
 saved_w                  (abs)        005E
 start                    init         000D
 start_initialization     cinit        000E
+ttemp0a                  (abs)        005F
 wtemp0                   (abs)        005E
+wtemp0a                  (abs)        005F
 
 
 MODULE INFORMATION
@@ -298,9 +302,9 @@ shared
 shared estimated size: 9
 
 main.c
-		_ISR           		CODE           	018B	0000	311
-		_main          		CODE           	0019	0000	370
-		_Read_Adc      		CODE           	02C2	0000	13
+		_ISR           		CODE           	019D	0000	308
+		_main          		CODE           	0019	0000	388
+		_Read_Adc      		CODE           	02D1	0000	13
 
-main.c estimated size: 694
+main.c estimated size: 709
 
